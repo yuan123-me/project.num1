@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 480px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    input {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #count {
+      flex: 0 0 5rem;
+    }
+    #greeting {
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h1>问候语</h1>
+  <form id="greet-form">
+    <label for="name" hidden>名字</label>
+    <input id="name" type="text" placeholder="请输入名字" autocomplete="off">
+    <label for="count" hidden>次数</label>
+    <input id="count" type="number" min="1" max="100" value="1" step="1">
+    <button type="submit">问候</button>
+  </form>
+  <p id="greeting" aria-live="polite"></p>
+
+  <script>
+    const form = document.getElementById("greet-form");
+    const input = document.getElementById("name");
+    const countInput = document.getElementById("count");
+    const greeting = document.getElementById("greeting");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = input.value.trim() || "World";
+      // 次数限制在 1 到 100 之间,非法输入按 1 处理
+      const parsed = parseInt(countInput.value, 10);
+      const count = Number.isNaN(parsed) ? 1 : Math.min(Math.max(parsed, 1), 100);
+      countInput.value = count;
+      // textContent 不会解析 HTML,输入内容不会被当作代码执行
+      greeting.textContent = Array(count).fill(`Hello, ${name}!`).join("\n");
+    });
+  </script>
+</body>
+</html>
